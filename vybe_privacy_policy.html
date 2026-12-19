@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYBE — Privacy Policy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F1EA;
+      --surface: #FFFFFF;
+      --surface-alt: #EAE6DC;
+      --ink: #0D0D0D;
+      --muted: #52504B;
+      --accent: #D8FF3E;
+      --accent-2: #FF4D2E;
+      --warn-bg: #FFF6D6;
+      --shadow: #0D0D0D;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(13, 13, 13, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(13, 13, 13, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: 'Syne', sans-serif;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .mono {
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* Rounded-squircle brand logo (never sharp 0px) */
+    .vybe-logo-frame {
+      width: 52px;
+      height: 52px;
+      border-radius: 24% !important;
+      overflow: hidden;
+      background: #121215;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--shadow);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vybe-logo-frame img,
+    .vybe-logo-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 24% !important;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 3px solid var(--ink);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--shadow);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--shadow);
+    }
+    .btn-primary {
+      background: var(--accent);
+    }
+
+    /* Layout */
+    .page-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 84px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sticky TOC */
+    .toc {
+      position: sticky;
+      top: 96px;
+      background: var(--surface);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--shadow);
+      padding: 18px;
+    }
+    .toc-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-list a {
+      display: block;
+      padding: 7px 9px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1.5px solid transparent;
+    }
+    .toc-list a:hover,
+    .toc-list a.active {
+      background: var(--accent);
+      border-color: var(--ink);
+    }
+
+    /* Main Policy Document */
+    .doc-card {
+      background: var(--surface);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--shadow);
+      padding: 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 4px 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .tagline {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .meta-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--ink);
+      padding: 12px 14px;
+    }
+    .meta-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .meta-val {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .callout {
+      background: var(--warn-bg);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--shadow);
+      padding: 16px 18px;
+      margin: 18px 0 26px;
+      font-size: 0.94rem;
+    }
+    .callout strong {
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .policy-section {
+      padding: 22px 0;
+      border-top: 2px solid var(--ink);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .copy-link-btn {
+      background: var(--surface-alt);
+      border: 2px solid var(--ink);
+      padding: 4px 9px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-link-btn:hover {
+      background: var(--accent);
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 7px;
+    }
+
+    .placeholder-slot {
+      background: var(--surface-alt);
+      border: 1.5px dashed var(--ink);
+      padding: 1px 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.84em;
+      font-weight: 700;
+    }
+
+    .doc-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 3px solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      background: var(--ink);
+      color: var(--surface);
+      border: 2px solid var(--accent);
+      box-shadow: 4px 4px 0px var(--accent);
+      padding: 11px 15px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .page-wrap {
+        grid-template-columns: 1fr;
+        padding: 20px 16px 64px;
+      }
+      .toc {
+        position: static;
+      }
+      .doc-card {
+        padding: 22px 18px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .topbar, .toc, .copy-link-btn, .toast {
+        display: none !important;
+      }
+      .page-wrap {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+      }
+      .doc-card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-lockup">
+      <span class="vybe-logo-frame" aria-hidden="true">
+        <img src="52635.jpg" alt="VYBE Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+          <rect x="6" y="6" width="244" height="244" rx="58" ry="58" fill="#121215" stroke="#3A3A40" stroke-width="6"/>
+          <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <line x1="48" y1="68" x2="206" y2="68"/>
+            <line x1="58" y1="68" x2="58" y2="204"/>
+            <line x1="196" y1="68" x2="196" y2="204"/>
+            <path d="M62 78 L46 112 L48 168 L74 168 L78 88 Z" fill="#FFFFFF"/>
+            <path d="M112 78 L100 108 L104 166 L128 166 L132 88 Z" fill="#FFFFFF"/>
+            <path d="M164 78 L148 106 L146 164 L190 164 L188 104 Z" fill="#141418"/>
+          </g>
+        </svg>
+      </span>
+      <div>
+        <div class="display-font" style="font-size:1.3rem;font-weight:800;letter-spacing:0.06em;">VYBE</div>
+        <div class="mono" style="font-size:0.66rem;color:var(--muted);">PRIVACY POLICY // LEGAL NOTICE</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn" id="copyPageUrlBtn">Copy Policy URL</button>
+      <button type="button" class="btn btn-primary" id="printPdfBtn">Print / Save PDF</button>
+      <a class="btn" href="vybe.html">← Back to VYBE</a>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <aside class="toc" aria-label="Table of Contents">
+      <div class="toc-title">00 // Contents</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#overview">01. Overview &amp; Scope</a></li>
+        <li><a href="#local-storage">02. Local-Only Storage</a></li>
+        <li><a href="#vault-encryption">03. Vault Encryption</a></li>
+        <li><a href="#backups-loss">04. Backups &amp; Data Loss</a></li>
+        <li><a href="#webview-apk">05. WebView &amp; APK Notice</a></li>
+        <li><a href="#permissions-media">06. Media &amp; External Assets</a></li>
+        <li><a href="#rights-india-global">07. Your Privacy Rights</a></li>
+        <li><a href="#children-changes">08. Minors &amp; Updates</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-card">
+      <span class="badge">Local-First Privacy Disclosure</span>
+      <h1 class="hero-title">Privacy Policy</h1>
+      <p class="tagline">VYBE — Your Wardrobe. Your Style. Your VYBE.</p>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Effective Date</div>
+          <div class="meta-val">December 19, 2026</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Application</div>
+          <div class="meta-val">VYBE</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Architecture</div>
+          <div class="meta-val">Client-Only / No Backend</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Hosted URL</div>
+          <div class="meta-val"><span class="placeholder-slot">[YOUR_HOSTED_POLICY_URL]</span></div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Short Summary:</strong> Your wardrobe stays on your device. VYBE does not operate a backend server or upload your personal clothing photographs to VYBE cloud storage. Optional AES-256-GCM vault encryption runs locally in your browser/WebView.
+      </div>
+
+      <section class="policy-section" id="overview">
+        <div class="section-header">
+          <h2>01. Overview &amp; Scope</h2>
+          <button type="button" class="copy-link-btn" data-anchor="#overview">Copy Link</button>
+        </div>
+        <p>
+          This Privacy Policy explains how <strong>VYBE</strong> (<em>Your Wardrobe. Your Style. Your VYBE.</em>) handles information when you use the VYBE web application or an Android WebView/APK packaging of VYBE.
+        </p>
+        <p>
+          VYBE is designed as a frontend-only digital closet, styling studio, outfit planner, and lookbook. It does not require user accounts, cloud authentication, or remote database servers for its core features.
+        </p>
+      </section>
+
+      <section class="policy-section" id="local-storage">
+        <div class="section-header">
+          <h2>02. Local-Only Storage (IndexedDB &amp; LocalStorage)</h2>
+          <button type="button" class="copy-link-btn" data-anchor="#local-storage">Copy Link</button>
+        </div>
+        <ul>
+          <li><strong>IndexedDB (<code>VYBE_WARDROBE_DB</code>):</strong> Stores clothing items, compressed garment images, saved outfits, calendar outfit plans, custom categories, custom branding/sheet media, and preferences locally on your device.</li>
+          <li><strong>LocalStorage &amp; SessionStorage:</strong> Stores lightweight UI state, fallback records (if IndexedDB is unavailable), and non-repeating greeting quote indices.</li>
+          <li><strong>No VYBE Telemetry Backend:</strong> VYBE itself does not transmit your closet inventory or notes to a developer-controlled server.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="vault-encryption">
+        <div class="section-header">
+          <h2>03. Optional Local Vault Encryption</h2>
+          <button type="button" class="copy-link-btn" data-anchor="#vault-encryption">Copy Link</button>
+        </div>
+        <p>
+          VYBE provides an optional <strong>Local Vault Encryption</strong> feature using the browser's Web Crypto API (<strong>AES-256-GCM</strong> with <strong>PBKDF2-SHA256</strong> key derivation, 210,000 iterations), as well as password-protected encrypted backup exports (<code>.vybe.json</code>).
+        </p>
+        <ul>
+          <li>Your passphrase is <strong>never stored</strong> by VYBE; the derived key exists only in memory while unlocked.</li>
+          <li>If you forget your passphrase, neither VYBE nor the developer can recover encrypted records or encrypted backups.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="backups-loss">
+        <div class="section-header">
+          <h2>04. Backups &amp; Risk of Local Data Loss</h2>
+          <button type="button" class="copy-link-btn" data-anchor="#backups-loss">Copy Link</button>
+        </div>
+        <p>
+          Because browser and WebView storage is local to your device, <strong>no promise is made that data can never be lost</strong>. Clearing browser site data, resetting app storage, OS storage cleanup, switching devices, or uninstalling VYBE can permanently erase your wardrobe unless you export a JSON or encrypted backup.
+        </p>
+      </section>
+
+      <section class="policy-section" id="webview-apk">
+        <div class="section-header">
+          <h2>05. Android WebView, APK Wrappers &amp; Store Submissions</h2>
+          <button type="button" class="copy-link-btn" data-anchor="#webview-apk">Copy Link</button>
+        </div>
+        <p>
+          If VYBE is distributed as an Android APK (including for <strong>Indus Appstore</strong> or <strong>Google Play</strong> submission), privacy behavior also depends on the packaging layer:
+        </p>
+        <ul>
+          <li><strong>First-Party vs. Wrapper Risk:</strong> Official builds packaged directly with controlled tooling (such as Capacitor or a verified PWA wrapper) should declare only necessary permissions. <strong>Free or unverified third-party web-to-APK converters can be unsafe</strong> and may inject analytics SDKs, ad networks, or unexpected permissions.</li>
+          <li><strong>Accuracy &amp; Disclosure:</strong> Do not claim a build is "zero-tracking" if a wrapper or store listing includes third-party SDKs, crash reporters, or ads. Always verify the final APK manifest and disclose any packaging SDKs here.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="permissions-media">
+        <div class="section-header">
+          <h2>06. Media Selection &amp; External Assets</h2>
+          <button type="button" class="copy-link-btn" data-anchor="#permissions-media">Copy Link</button>
+        </div>
+        <ul>
+          <li><strong>Device Files:</strong> Images are read only when you explicitly pick a file for upload, lookbook slicing, custom logo replacement, or backup import.</li>
+          <li><strong>Fonts &amp; Optional Opening Media:</strong> When online, the page may request Google Fonts (<code>Syne</code>, <code>Space Grotesk</code>, <code>Space Mono</code>) and optional opening-screen product photographs, which subjects those requests to standard network/CDN metadata (such as IP address) outside VYBE's local database.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="rights-india-global">
+        <div class="section-header">
+          <h2>07. Your Privacy Rights (India DPDP Act &amp; Global Standards)</h2>
+          <button type="button" class="copy-link-btn" data-anchor="#rights-india-global">Copy Link</button>
+        </div>
+        <p>
+          Under India's <strong>Digital Personal Data Protection (DPDP) Act</strong> and comparable global privacy frameworks (such as GDPR/CCPA where applicable), you retain control over your local wardrobe data:
+        </p>
+        <ul>
+          <li><strong>Access &amp; Portability:</strong> Export your wardrobe, outfits, and plans anytime via JSON or encrypted backup.</li>
+          <li><strong>Correction &amp; Deletion:</strong> Edit or delete individual items/looks in-app, or use <em>Clear All Local Data</em> in <code>06 // MY SPACE</code>.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="children-changes">
+        <div class="section-header">
+          <h2>08. Minors &amp; Updates</h2>
+          <button type="button" class="copy-link-btn" data-anchor="#children-changes">Copy Link</button>
+        </div>
+        <p>
+          If you are under the age of majority in your jurisdiction, review this policy and any app-store terms with a parent or legal guardian. This document may be updated when adding new features, build wrappers, or store disclosures; the Effective Date at the top reflects the latest revision.
+        </p>
+      </section>
+
+      <div class="doc-footer">
+        <span>VYBE // EFFECTIVE DEC 19, 2026</span>
+        <span>GENERAL PRODUCT DRAFT — NOT LEGAL ADVICE</span>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      async function copyText(text, label) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast(label || 'COPIED');
+        } catch {
+          showToast('COPY FAILED');
+        }
+      }
+
+      document.getElementById('printPdfBtn')?.addEventListener('click', () => window.print());
+
+      document.getElementById('copyPageUrlBtn')?.addEventListener('click', () => {
+        const cleanUrl = window.location.href.split('#')[0];
+        copyText(cleanUrl, 'POLICY URL COPIED');
+      });
+
+      document.querySelectorAll('.copy-link-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const anchor = btn.getAttribute('data-anchor') || '';
+          const url = `${window.location.href.split('#')[0]}${anchor}`;
+          copyText(url, `COPIED ${anchor.toUpperCase()}`);
+        });
+      });
+
+      // Highlight active TOC item while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('#tocList a'));
+      const sections = tocLinks
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = `#${entry.target.id}`;
+                tocLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+              }
+            });
+          },
+          { rootMargin: '-18% 0px -70% 0px' }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>
